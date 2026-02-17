@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>KrishiVistaar | Register Your Agri Shop</title>
+
+	<!-- Bootstrap 5 CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<!-- Google Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+		rel="stylesheet">
+
+	<style>
+		:root {
+			--primary-gradient: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+			--secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			--accent-color: #00c9a7;
+			--dark-color: #1a3c34;
+			--light-color: #f8fdfb;
+			--shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+			--card-bg: rgba(255, 255, 255, 0.95);
+			--glass-bg: rgba(255, 255, 255, 0.15);
+			--glass-border: rgba(255, 255, 255, 0.2);
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: var(--light-color);
+			color: var(--dark-color);
+			overflow-x: hidden;
+			min-height: 100vh;
+			background-image:
+				radial-gradient(circle at 10% 20%, rgba(150, 201, 61, 0.05) 0%, transparent 20%),
+				radial-gradient(circle at 90% 80%, rgba(0, 176, 155, 0.05) 0%, transparent 20%);
+		}
+
+		/* Modern Navbar */
+		.navbar-modern {
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			box-shadow: var(--shadow);
+			padding: 1rem 0;
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+		}
+
+		.navbar-brand-modern {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.8rem;
+			background: var(--primary-gradient);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.navbar-brand-modern i {
+			font-size: 2rem;
+		}
+
+		.nav-link-modern {
+			font-weight: 500;
+			color: var(--dark-color) !important;
+			margin: 0 8px;
+			padding: 8px 16px !important;
+			border-radius: 50px;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		.nav-link-modern:hover {
+			color: var(--accent-color) !important;
+			background: rgba(0, 201, 167, 0.1);
+		}
+
+		.nav-link-modern.active {
+			background: var(--primary-gradient);
+			color: white !important;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.nav-link-modern.active:hover {
+			color: white !important;
+		}
+
+		.btn-register-nav {
+			background: var(--primary-gradient);
+			color: white !important;
+			border-radius: 50px;
+			padding: 10px 25px !important;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.btn-register-nav:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.4);
+		}
+
+		/* Hero Section */
+		.hero-section {
+			padding: 100px 0 60px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero-bg {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: var(--primary-gradient);
+			opacity: 0.03;
+			z-index: -1;
+		}
+
+		.hero-title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 3.2rem;
+			background: var(--primary-gradient);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			line-height: 1.2;
+			margin-bottom: 1rem;
+		}
+
+		.hero-subtitle {
+			font-size: 1.2rem;
+			color: #5a6d6a;
+			max-width: 600px;
+			margin-bottom: 2rem;
+		}
+
+		.feature-icon {
+			width: 60px;
+			height: 60px;
+			background: var(--primary-gradient);
+			border-radius: 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 1.5rem;
+			margin-bottom: 15px;
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.3);
+		}
+
+		/* Form Container */
+		.form-container {
+			background: var(--card-bg);
+			backdrop-filter: blur(10px);
+			border-radius: 20px;
+			box-shadow: var(--shadow);
+			padding: 40px;
+			margin-bottom: 50px;
+			border: 1px solid rgba(255, 255, 255, 0.8);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.form-container::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 5px;
+			background: var(--primary-gradient);
+		}
+
+		.section-title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			font-size: 1.5rem;
+			color: var(--dark-color);
+			margin-bottom: 1.5rem;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.section-title::after {
+			content: '';
+			flex: 1;
+			height: 2px;
+			background: linear-gradient(to right, var(--accent-color), transparent);
+		}
+
+		.form-label-modern {
+			font-weight: 600;
+			color: var(--dark-color);
+			margin-bottom: 8px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.form-label-modern i {
+			color: var(--accent-color);
+			font-size: 0.9rem;
+		}
+
+		.form-control-modern {
+			border: 2px solid #e9ecef;
+			border-radius: 12px;
+			padding: 14px 18px;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			background: white;
+		}
+
+		.form-control-modern:focus {
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.25);
+			background: white;
+		}
+
+		.form-select-modern {
+			border: 2px solid #e9ecef;
+			border-radius: 12px;
+			padding: 14px 18px;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			background: white;
+			cursor: pointer;
+		}
+
+		.form-select-modern:focus {
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.25);
+		}
+
+		/* Buttons */
+		.btn-modern {
+			padding: 14px 32px;
+			border-radius: 12px;
+			font-weight: 600;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			border: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+		}
+
+		.btn-primary-modern {
+			background: var(--primary-gradient);
+			color: white;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.btn-primary-modern:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.4);
+			color: white;
+		}
+
+		.btn-secondary-modern {
+			background: white;
+			color: var(--dark-color);
+			border: 2px solid #e9ecef;
+		}
+
+		.btn-secondary-modern:hover {
+			background: #f8f9fa;
+			border-color: #dee2e6;
+			transform: translateY(-3px);
+			color: var(--dark-color);
+		}
+
+		/* Location row */
+		.location-row {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+			flex-wrap: wrap;
+			background: #f2fcf8;
+			border-radius: 30px;
+			padding: 0.5rem;
+			margin: 1rem 0 0.5rem;
+		}
+
+		.btn-locate {
+			background: white;
+			border: 2px solid var(--accent-color);
+			color: var(--accent-color);
+			border-radius: 40px;
+			padding: 12px 22px;
+			font-weight: 600;
+			font-size: 0.9rem;
+			transition: 0.2s;
+			white-space: nowrap;
+		}
+
+		.btn-locate:hover {
+			background: var(--accent-color);
+			color: white;
+			box-shadow: 0 8px 16px -8px var(--accent-color);
+		}
+
+		.search-wrapper {
+			flex: 1;
+			min-width: 200px;
+			position: relative;
+		}
+
+		.search-wrapper i {
+			position: absolute;
+			left: 16px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #84a899;
+		}
+
+		.search-wrapper input {
+			width: 100%;
+			padding: 12px 20px 12px 44px;
+			border-radius: 40px;
+			border: 2px solid #e9ecef;
+			background: white;
+		}
+
+		.status-badge {
+			display: inline-block;
+			padding: 0.3rem 1rem;
+			background: #e6f7f2;
+			border-radius: 30px;
+			font-size: 0.85rem;
+			color: #0b6b5c;
+			margin-top: 0.5rem;
+		}
+
+		/* Footer */
+		.footer-modern {
+			background: var(--dark-color);
+			color: white;
+			padding: 60px 0 30px;
+			margin-top: 80px;
+		}
+
+		.footer-logo {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.8rem;
+			color: white;
+			margin-bottom: 20px;
+			display: inline-block;
+		}
+
+		.footer-links h5 {
+			color: white;
+			font-weight: 600;
+			margin-bottom: 20px;
+			position: relative;
+			padding-bottom: 10px;
+		}
+
+		.footer-links h5::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 40px;
+			height: 3px;
+			background: var(--accent-color);
+		}
+
+		.footer-links ul {
+			list-style: none;
+			padding: 0;
+		}
+
+		.footer-links ul li {
+			margin-bottom: 10px;
+		}
+
+		.footer-links ul li a {
+			color: rgba(255, 255, 255, 0.7);
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.footer-links ul li a:hover {
+			color: white;
+			padding-left: 5px;
+		}
+
+		.social-icons {
+			display: flex;
+			gap: 15px;
+			margin-top: 20px;
+		}
+
+		.social-icons a {
+			width: 40px;
+			height: 40px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.social-icons a:hover {
+			background: var(--accent-color);
+			transform: translateY(-5px);
+		}
+
+		.copyright {
+			text-align: center;
+			padding-top: 30px;
+			margin-top: 50px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.6);
+			font-size: 0.9rem;
+		}
+
+		/* Responsive Design */
+		@media (max-width: 992px) {
+			.hero-title {
+				font-size: 2.5rem;
+			}
+
+			.form-container {
+				padding: 30px;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.hero-title {
+				font-size: 2rem;
+			}
+
+			.hero-section {
+				padding: 80px 0 40px;
+			}
+
+			.form-container {
+				padding: 25px;
+			}
+
+			.location-row {
+				flex-direction: column;
+				align-items: stretch;
+			}
+
+			.btn-modern {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Modern Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-modern">
+		<div class="container">
+			<a class="navbar-brand-modern" href="/">
+				<i class="fas fa-seedling"></i> KrishiVistaar
+			</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto align-items-center">
+					<li class="nav-item">
+						<a class="nav-link-modern" href="/"><i class="fas fa-home"></i> Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-info-circle"></i> About</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-leaf"></i> Services</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-phone-alt"></i> Contact</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-sign-in-alt"></i> Login</a>
+					</li>
+					<li class="nav-item ms-2">
+						<a class="nav-link-modern btn-register-nav" href="#form-container">
+							<i class="fas fa-store"></i> Register Shop
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Hero Section -->
+	<section class="hero-section">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-6">
+					<h1 class="hero-title">List Your Agri Shop Today</h1>
+					<p class="hero-subtitle">Join KrishiVistaar and connect with thousands of farmers in your region.
+						Grow your business with digital tools and direct orders.</p>
+
+					<div class="row mt-4">
+						<div class="col-md-6 mb-3">
+							<div class="d-flex">
+								<div class="feature-icon">
+									<i class="fas fa-users"></i>
+								</div>
+								<div class="ms-3">
+									<h5 class="mb-1">10,000+ Farmers</h5>
+									<p class="small mb-0">Direct access to a large customer base</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<div class="d-flex">
+								<div class="feature-icon">
+									<i class="fas fa-chart-line"></i>
+								</div>
+								<div class="ms-3">
+									<h5 class="mb-1">Increase Sales</h5>
+									<p class="small mb-0">Receive orders online, boost revenue</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<div class="d-flex">
+								<div class="feature-icon">
+									<i class="fas fa-truck"></i>
+								</div>
+								<div class="ms-3">
+									<h5 class="mb-1">Easy Logistics</h5>
+									<p class="small mb-0">Coordinate delivery with farmers</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<div class="d-flex">
+								<div class="feature-icon">
+									<i class="fas fa-badge-check"></i>
+								</div>
+								<div class="ms-3">
+									<h5 class="mb-1">Verified Platform</h5>
+									<p class="small mb-0">Trusted by agri‑businesses</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="position-relative">
+						<div class="form-container" id="form-container">
+							<!-- Registration Form -->
+							<form th:action="@{/saveshop}" th:object="${agriShop}" method="post" id="registrationForm">
+								<h3 class="section-title"><i class="fas fa-store-alt"></i> Shop Details</h3>
+
+								<!-- Shop & Owner Details -->
+								<div class="row g-4 mb-4">
+									<div class="col-md-6">
+										<label for="shopName" class="form-label-modern">
+											<i class="fas fa-store"></i> Shop Name *
+										</label>
+										<input type="text" class="form-control form-control-modern" id="shopName"
+											th:field="*{shopName}" required placeholder="e.g. Green Fields Agro">
+									</div>
+									<div class="col-md-6">
+										<label for="ownerName" class="form-label-modern">
+											<i class="fas fa-user"></i> Owner Name *
+										</label>
+										<input type="text" class="form-control form-control-modern" id="ownerName"
+											th:field="*{ownerName}" required placeholder="Full name">
+									</div>
+								</div>
+
+								<div class="row g-4 mb-4">
+									<div class="col-md-4">
+										<label for="mobileNumber" class="form-label-modern">
+											<i class="fas fa-mobile-alt"></i> Mobile Number *
+										</label>
+										<input type="tel" class="form-control form-control-modern" id="mobileNumber"
+											th:field="*{mobileNumber}" required pattern="[0-9]{10,15}"
+											placeholder="10-digit mobile">
+									</div>
+									<div class="col-md-4">
+										<label for="email" class="form-label-modern">
+											<i class="fas fa-envelope"></i> Email
+										</label>
+										<input type="email" class="form-control form-control-modern" id="email"
+											th:field="*{email}" placeholder="optional">
+									</div>
+									<div class="col-md-4">
+										<label for="shopType" class="form-label-modern">
+											<i class="fas fa-tag"></i> Shop Type *
+										</label>
+										<input type="text" class="form-control form-control-modern" id="shopType"
+											th:field="*{shopType}" required placeholder="e.g. Fertilizer, Seeds">
+									</div>
+								</div>
+
+								<!-- Location Picker (No Map) -->
+								<div class="mt-4 mb-3">
+									<label class="form-label-modern">
+										<i class="fas fa-map-marker-alt"></i> Shop Location
+									</label>
+									<div class="location-row">
+										<button type="button" class="btn-locate" id="detectLocationBtn">
+											<i class="fas fa-location-dot me-2"></i>Auto‑detect
+										</button>
+										<div class="search-wrapper">
+											<i class="fas fa-search"></i>
+											<input type="text" id="locationSearch" placeholder="Search or type address">
+										</div>
+									</div>
+									<div id="locationStatus" class="status-badge">
+										<i class="far fa-info-circle me-1"></i>We'll fill address automatically
+									</div>
+								</div>
+
+								<!-- Latitude & Longitude (readonly) -->
+								<div class="row g-4 mb-4">
+									<div class="col-md-6">
+										<label for="latitude" class="form-label-modern">
+											<i class="fas fa-map-pin"></i> Latitude
+										</label>
+										<input type="text" class="form-control form-control-modern" id="latitude"
+											name="latitude" readonly required>
+									</div>
+									<div class="col-md-6">
+										<label for="longitude" class="form-label-modern">
+											<i class="fas fa-map-pin"></i> Longitude
+										</label>
+										<input type="text" class="form-control form-control-modern" id="longitude"
+											name="longitude" readonly required>
+									</div>
+								</div>
+
+								<!-- Address Details -->
+								<h3 class="section-title mt-5"><i class="fas fa-address-card"></i> Address Information</h3>
+
+								<div class="mb-4">
+									<label for="address" class="form-label-modern">
+										<i class="fas fa-address-book"></i> Full Address
+									</label>
+									<textarea class="form-control form-control-modern" id="address" name="address"
+										rows="2" placeholder="Will be auto‑filled"></textarea>
+								</div>
+
+								<div class="row g-4 mb-4">
+									<div class="col-md-3">
+										<label for="village" class="form-label-modern">
+											<i class="fas fa-home"></i> Village
+										</label>
+										<input type="text" class="form-control form-control-modern" id="village"
+											name="village">
+									</div>
+									<div class="col-md-3">
+										<label for="mandal" class="form-label-modern">
+											<i class="fas fa-map-signs"></i> Mandal
+										</label>
+										<input type="text" class="form-control form-control-modern" id="mandal"
+											name="mandal">
+									</div>
+									<div class="col-md-2">
+										<label for="district" class="form-label-modern">
+											<i class="fas fa-city"></i> District
+										</label>
+										<input type="text" class="form-control form-control-modern" id="district"
+											name="district">
+									</div>
+									<div class="col-md-2">
+										<label for="state" class="form-label-modern">
+											<i class="fas fa-flag"></i> State
+										</label>
+										<input type="text" class="form-control form-control-modern" id="state"
+											name="state">
+									</div>
+									<div class="col-md-2">
+										<label for="pincode" class="form-label-modern">
+											<i class="fas fa-mail-bulk"></i> Pincode
+										</label>
+										<input type="text" class="form-control form-control-modern" id="pincode"
+											name="pincode">
+									</div>
+								</div>
+
+								<!-- Submit & Reset Buttons -->
+								<div class="d-flex justify-content-end gap-3 flex-wrap mt-5">
+									<button type="reset" class="btn btn-secondary-modern btn-modern">
+										<i class="fas fa-undo"></i> Reset
+									</button>
+									<button type="submit" class="btn btn-primary-modern btn-modern">
+										<i class="fas fa-paper-plane"></i> Register Shop
+									</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer class="footer-modern">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 mb-5 mb-lg-0">
+					<a href="#" class="footer-logo">KrishiVistaar</a>
+					<p class="mb-4" style="color: rgba(255, 255, 255, 0.7);">Empowering agri‑businesses with digital
+						connectivity and market access.</p>
+					<div class="social-icons">
+						<a href="#"><i class="fab fa-facebook-f"></i></a>
+						<a href="#"><i class="fab fa-twitter"></i></a>
+						<a href="#"><i class="fab fa-instagram"></i></a>
+						<a href="#"><i class="fab fa-youtube"></i></a>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+					<div class="footer-links">
+						<h5>Quick Links</h5>
+						<ul>
+							<li><a href="#">Home</a></li>
+							<li><a href="#">About Us</a></li>
+							<li><a href="#">Services</a></li>
+							<li><a href="#">Resources</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+					<div class="footer-links">
+						<h5>Our Services</h5>
+						<ul>
+							<li><a href="#">Shop Registration</a></li>
+							<li><a href="#">Farmer Connect</a></li>
+							<li><a href="#">Order Management</a></li>
+							<li><a href="#">Analytics</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-links">
+						<h5>Contact Info</h5>
+						<ul>
+							<li><i class="fas fa-phone-alt me-2"></i> Business Helpline: 1800-XXX-XXXX</li>
+							<li><i class="fas fa-envelope me-2"></i> shops@krishivistaar.com</li>
+							<li><i class="fas fa-map-marker-alt me-2"></i> Hyderabad, Telangana</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="copyright">
+				<p>&copy; 2025 KrishiVistaar. All rights reserved.</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Bootstrap JS Bundle with Popper -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Google Maps API - Replace YOUR_API_KEY -->
+	<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initMap" async defer></script>
+
+	<script>
+		// Smooth scroll for anchor links
+		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+				e.preventDefault();
+				const targetId = this.getAttribute('href');
+				if (targetId === '#') return;
+				const target = document.querySelector(targetId);
+				if (target) {
+					window.scrollTo({
+						top: target.offsetTop - 80,
+						behavior: 'smooth'
+					});
+				}
+			});
+		});
+
+		// Google Maps geocoder and autocomplete
+		let geocoder, autocomplete;
+
+		function initMap() {
+			geocoder = new google.maps.Geocoder();
+			const input = document.getElementById('locationSearch');
+			autocomplete = new google.maps.places.Autocomplete(input);
+			autocomplete.addListener('place_changed', () => {
+				const place = autocomplete.getPlace();
+				if (!place.geometry || !place.geometry.location) return;
+				const lat = place.geometry.location.lat();
+				const lng = place.geometry.location.lng();
+				updateLatLng(lat, lng);
+				fillAddressFromPlace(place);
+				document.getElementById('locationStatus').innerHTML = '<i class="fas fa-check-circle me-1 text-success"></i>Address selected from search';
+			});
+		}
+
+		document.getElementById('detectLocationBtn').addEventListener('click', () => {
+			const status = document.getElementById('locationStatus');
+			status.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Detecting...';
+			if (!navigator.geolocation) {
+				status.innerHTML = '<i class="fas fa-exclamation-triangle me-1 text-danger"></i>Geolocation not supported';
+				return;
+			}
+			navigator.geolocation.getCurrentPosition(
+				pos => {
+					const lat = pos.coords.latitude;
+					const lng = pos.coords.longitude;
+					updateLatLng(lat, lng);
+					reverseGeocode(lat, lng);
+					status.innerHTML = '<i class="fas fa-check-circle me-1 text-success"></i>Location detected';
+				},
+				err => {
+					let msg = 'Permission denied';
+					if (err.code === 2) msg = 'Position unavailable';
+					else if (err.code === 3) msg = 'Timeout';
+					status.innerHTML = `<i class="fas fa-exclamation-triangle me-1 text-danger"></i>${msg}`;
+				}
+			);
+		});
+
+		function updateLatLng(lat, lng) {
+			document.getElementById('latitude').value = lat.toFixed(7);
+			document.getElementById('longitude').value = lng.toFixed(7);
+		}
+
+		function reverseGeocode(lat, lng) {
+			geocoder.geocode({ location: { lat, lng } }, (results, status) => {
+				if (status === 'OK' && results[0]) {
+					document.getElementById('address').value = results[0].formatted_address;
+					const comps = results[0].address_components;
+					let village = '', mandal = '', district = '', state = '', pincode = '';
+					for (let c of comps) {
+						if (c.types.includes('village') || c.types.includes('locality')) village = c.long_name;
+						if (c.types.includes('administrative_area_level_3') || c.types.includes('taluk')) mandal = c.long_name;
+						if (c.types.includes('administrative_area_level_2')) district = c.long_name;
+						if (c.types.includes('administrative_area_level_1')) state = c.long_name;
+						if (c.types.includes('postal_code')) pincode = c.long_name;
+					}
+					document.getElementById('village').value = village;
+					document.getElementById('mandal').value = mandal;
+					document.getElementById('district').value = district;
+					document.getElementById('state').value = state;
+					document.getElementById('pincode').value = pincode;
+				}
+			});
+		}
+
+		function fillAddressFromPlace(place) {
+			document.getElementById('address').value = place.formatted_address || '';
+			let village = '', mandal = '', district = '', state = '', pincode = '';
+			for (let c of place.address_components) {
+				if (c.types.includes('village') || c.types.includes('locality')) village = c.long_name;
+				if (c.types.includes('administrative_area_level_3') || c.types.includes('taluk')) mandal = c.long_name;
+				if (c.types.includes('administrative_area_level_2')) district = c.long_name;
+				if (c.types.includes('administrative_area_level_1')) state = c.long_name;
+				if (c.types.includes('postal_code')) pincode = c.long_name;
+			}
+			document.getElementById('village').value = village;
+			document.getElementById('mandal').value = mandal;
+			document.getElementById('district').value = district;
+			document.getElementById('state').value = state;
+			document.getElementById('pincode').value = pincode;
+		}
+	</script>
+</body>
+
+</html>

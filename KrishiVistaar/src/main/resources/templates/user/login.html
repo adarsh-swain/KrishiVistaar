@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>KrishiVistaar | Login</title>
+
+	<!-- Bootstrap 5 CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<!-- Google Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+		rel="stylesheet">
+
+	<style>
+		:root {
+			--primary-gradient: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+			--secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			--accent-color: #00c9a7;
+			--dark-color: #1a3c34;
+			--light-color: #f8fdfb;
+			--shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+			--card-bg: rgba(255, 255, 255, 0.95);
+			--glass-bg: rgba(255, 255, 255, 0.15);
+			--glass-border: rgba(255, 255, 255, 0.2);
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: var(--light-color);
+			color: var(--dark-color);
+			overflow-x: hidden;
+			min-height: 100vh;
+			background-image:
+				radial-gradient(circle at 10% 20%, rgba(150, 201, 61, 0.05) 0%, transparent 20%),
+				radial-gradient(circle at 90% 80%, rgba(0, 176, 155, 0.05) 0%, transparent 20%);
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* Modern Navbar */
+		.navbar-modern {
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			box-shadow: var(--shadow);
+			padding: 1rem 0;
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+		}
+
+		.navbar-brand-modern {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.8rem;
+			background: var(--primary-gradient);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.navbar-brand-modern i {
+			font-size: 2rem;
+		}
+
+		.nav-link-modern {
+			font-weight: 500;
+			color: var(--dark-color) !important;
+			margin: 0 8px;
+			padding: 8px 16px !important;
+			border-radius: 50px;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		.nav-link-modern:hover {
+			color: var(--accent-color) !important;
+			background: rgba(0, 201, 167, 0.1);
+		}
+
+		.nav-link-modern.active {
+			background: var(--primary-gradient);
+			color: white !important;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.nav-link-modern.active:hover {
+			color: white !important;
+		}
+
+		.btn-login-nav {
+			background: var(--primary-gradient);
+			color: white !important;
+			border-radius: 50px;
+			padding: 10px 25px !important;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.btn-login-nav:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.4);
+		}
+
+		/* Main Content */
+		.login-container {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 60px 20px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		/* Decorative Background Elements */
+		.bg-circle {
+			position: absolute;
+			border-radius: 50%;
+			background: var(--primary-gradient);
+			opacity: 0.05;
+			z-index: -1;
+			animation: float 6s ease-in-out infinite;
+		}
+
+		.circle-1 {
+			width: 400px;
+			height: 400px;
+			top: -150px;
+			right: -150px;
+			animation-delay: 0s;
+		}
+
+		.circle-2 {
+			width: 300px;
+			height: 300px;
+			bottom: -100px;
+			left: -100px;
+			animation-delay: 2s;
+		}
+
+		.circle-3 {
+			width: 200px;
+			height: 200px;
+			top: 50%;
+			left: 10%;
+			animation-delay: 4s;
+		}
+
+		@keyframes float {
+
+			0%,
+			100% {
+				transform: translateY(0) scale(1);
+			}
+
+			50% {
+				transform: translateY(-20px) scale(1.05);
+			}
+		}
+
+		/* Login Card */
+		.login-card {
+			background: var(--card-bg);
+			backdrop-filter: blur(20px);
+			border-radius: 24px;
+			box-shadow:
+				0 20px 60px rgba(0, 0, 0, 0.1),
+				0 0 0 1px rgba(255, 255, 255, 0.8);
+			padding: 50px 40px;
+			width: 100%;
+			max-width: 480px;
+			position: relative;
+			overflow: hidden;
+			border: 1px solid rgba(255, 255, 255, 0.8);
+			animation: slideUp 0.8s ease-out;
+		}
+
+		@keyframes slideUp {
+			from {
+				opacity: 0;
+				transform: translateY(40px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.login-card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 5px;
+			background: var(--primary-gradient);
+		}
+
+		.login-header {
+			text-align: center;
+			margin-bottom: 40px;
+		}
+
+		.login-icon {
+			width: 80px;
+			height: 80px;
+			background: var(--primary-gradient);
+			border-radius: 20px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 2rem;
+			margin: 0 auto 20px;
+			box-shadow: 0 10px 25px rgba(0, 176, 155, 0.3);
+		}
+
+		.login-title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			font-size: 2.2rem;
+			background: var(--primary-gradient);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			margin-bottom: 10px;
+		}
+
+		.login-subtitle {
+			color: #5a6d6a;
+			font-size: 1rem;
+		}
+
+		/* Form Elements */
+		.form-group-modern {
+			margin-bottom: 25px;
+			position: relative;
+		}
+
+		.form-label-modern {
+			font-weight: 600;
+			color: var(--dark-color);
+			margin-bottom: 8px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.form-label-modern i {
+			color: var(--accent-color);
+			font-size: 0.9rem;
+		}
+
+		.input-with-icon {
+			position: relative;
+		}
+
+		.input-icon {
+			position: absolute;
+			left: 18px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #adb5bd;
+			font-size: 1.1rem;
+		}
+
+		.form-control-modern {
+			border: 2px solid #e9ecef;
+			border-radius: 12px;
+			padding: 16px 20px 16px 50px;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			background: white;
+			width: 100%;
+		}
+
+		.form-control-modern:focus {
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.25);
+			background: white;
+			padding-left: 55px;
+		}
+
+		.password-toggle {
+			position: absolute;
+			right: 18px;
+			top: 50%;
+			transform: translateY(-50%);
+			background: none;
+			border: none;
+			color: #adb5bd;
+			cursor: pointer;
+			font-size: 1.1rem;
+			transition: color 0.3s ease;
+		}
+
+		.password-toggle:hover {
+			color: var(--accent-color);
+		}
+
+		/* Form Options */
+		.form-options {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 30px;
+			flex-wrap: wrap;
+			gap: 15px;
+		}
+
+		.form-check-modern {
+			position: relative;
+			padding-left: 35px;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+		}
+
+		.form-check-modern input {
+			position: absolute;
+			opacity: 0;
+			cursor: pointer;
+		}
+
+		.checkmark {
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 22px;
+			width: 22px;
+			background-color: #fff;
+			border: 2px solid #ddd;
+			border-radius: 6px;
+			transition: all 0.3s ease;
+		}
+
+		.form-check-modern:hover input~.checkmark {
+			border-color: var(--accent-color);
+		}
+
+		.form-check-modern input:checked~.checkmark {
+			background: var(--primary-gradient);
+			border-color: transparent;
+		}
+
+		.checkmark:after {
+			content: "";
+			position: absolute;
+			display: none;
+		}
+
+		.form-check-modern input:checked~.checkmark:after {
+			display: block;
+		}
+
+		.form-check-modern .checkmark:after {
+			left: 7px;
+			top: 3px;
+			width: 5px;
+			height: 10px;
+			border: solid white;
+			border-width: 0 2px 2px 0;
+			transform: rotate(45deg);
+		}
+
+		.forgot-password {
+			color: var(--accent-color);
+			font-weight: 500;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.forgot-password:hover {
+			color: var(--dark-color);
+			text-decoration: underline;
+		}
+
+		/* Buttons */
+		.btn-modern {
+			padding: 16px 32px;
+			border-radius: 12px;
+			font-weight: 600;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			border: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			width: 100%;
+			cursor: pointer;
+		}
+
+		.btn-primary-modern {
+			background: var(--primary-gradient);
+			color: white;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.btn-primary-modern:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.4);
+			color: white;
+		}
+
+		.btn-google {
+			background: white;
+			color: #5a6d6a;
+			border: 2px solid #e9ecef;
+			margin-top: 15px;
+		}
+
+		.btn-google:hover {
+			background: #f8f9fa;
+			border-color: #dee2e6;
+			transform: translateY(-3px);
+			color: #5a6d6a;
+		}
+
+		/* Divider */
+		.divider {
+			display: flex;
+			align-items: center;
+			margin: 30px 0;
+		}
+
+		.divider-line {
+			flex: 1;
+			height: 1px;
+			background: #e9ecef;
+		}
+
+		.divider-text {
+			padding: 0 15px;
+			color: #adb5bd;
+			font-size: 0.9rem;
+		}
+
+		/* Register Link */
+		.register-link {
+			text-align: center;
+			margin-top: 30px;
+			padding-top: 25px;
+			border-top: 1px solid #e9ecef;
+			color: #5a6d6a;
+		}
+
+		.register-link a {
+			color: var(--accent-color);
+			font-weight: 600;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.register-link a:hover {
+			text-decoration: underline;
+		}
+
+		/* Alert Messages */
+		.alert-modern {
+			border-radius: 12px;
+			padding: 16px 20px;
+			margin-bottom: 25px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			animation: slideDown 0.5s ease-out;
+			border: none;
+		}
+
+		@keyframes slideDown {
+			from {
+				opacity: 0;
+				transform: translateY(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.alert-error {
+			background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+			color: white;
+			box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+		}
+
+		.alert-success {
+			background: var(--primary-gradient);
+			color: white;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		/* Footer */
+		.footer-modern {
+			background: var(--dark-color);
+			color: white;
+			padding: 30px 0 20px;
+			margin-top: auto;
+		}
+
+		.footer-logo {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.5rem;
+			color: white;
+			margin-bottom: 15px;
+			display: inline-block;
+		}
+
+		.footer-links h5 {
+			color: white;
+			font-weight: 600;
+			margin-bottom: 15px;
+			font-size: 1rem;
+		}
+
+		.footer-links ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		.footer-links ul li {
+			margin-bottom: 8px;
+		}
+
+		.footer-links ul li a {
+			color: rgba(255, 255, 255, 0.7);
+			text-decoration: none;
+			font-size: 0.9rem;
+			transition: all 0.3s ease;
+		}
+
+		.footer-links ul li a:hover {
+			color: white;
+			padding-left: 5px;
+		}
+
+		.social-icons {
+			display: flex;
+			gap: 12px;
+			margin-top: 15px;
+		}
+
+		.social-icons a {
+			width: 36px;
+			height: 36px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			text-decoration: none;
+			transition: all 0.3s ease;
+			font-size: 0.9rem;
+		}
+
+		.social-icons a:hover {
+			background: var(--accent-color);
+			transform: translateY(-3px);
+		}
+
+		.copyright {
+			text-align: center;
+			padding-top: 20px;
+			margin-top: 20px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.6);
+			font-size: 0.85rem;
+		}
+
+		/* Responsive Design */
+		@media (max-width: 768px) {
+			.login-card {
+				padding: 40px 30px;
+				margin: 0 15px;
+			}
+
+			.login-title {
+				font-size: 1.8rem;
+			}
+
+			.form-options {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 15px;
+			}
+
+			.forgot-password {
+				align-self: flex-start;
+			}
+
+			.bg-circle {
+				display: none;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.login-card {
+				padding: 30px 20px;
+			}
+
+			.login-title {
+				font-size: 1.6rem;
+			}
+
+			.login-icon {
+				width: 70px;
+				height: 70px;
+				font-size: 1.8rem;
+			}
+		}
+
+		/* Additional Animations */
+		.pulse {
+			animation: pulse 2s infinite;
+		}
+
+		@keyframes pulse {
+			0% {
+				box-shadow: 0 0 0 0 rgba(0, 201, 167, 0.4);
+			}
+
+			70% {
+				box-shadow: 0 0 0 10px rgba(0, 201, 167, 0);
+			}
+
+			100% {
+				box-shadow: 0 0 0 0 rgba(0, 201, 167, 0);
+			}
+		}
+
+		/* Loading Animation */
+		.loading-spinner {
+			display: none;
+			width: 20px;
+			height: 20px;
+			border: 3px solid rgba(255, 255, 255, 0.3);
+			border-radius: 50%;
+			border-top-color: white;
+			animation: spin 1s linear infinite;
+		}
+
+		@keyframes spin {
+			0% {
+				transform: rotate(0deg);
+			}
+
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Modern Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-modern">
+		<div class="container">
+			<a class="navbar-brand-modern" href="/">
+				<i class="fas fa-seedling"></i> KrishiVistaar
+			</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto align-items-center">
+					<li class="nav-item">
+						<a class="nav-link-modern" href="/"><i class="fas fa-home"></i> Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-info-circle"></i> About</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-leaf"></i> Services</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-phone-alt"></i> Contact</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="/public/register"><i class="fas fa-user-plus"></i> Register</a>
+					</li>
+					<li class="nav-item ms-2">
+						<a class="nav-link-modern btn-login-nav active" href="#">
+							<i class="fas fa-sign-in-alt"></i> Login
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Main Login Content -->
+	<main class="login-container">
+		<!-- Decorative Background Circles -->
+		<div class="bg-circle circle-1"></div>
+		<div class="bg-circle circle-2"></div>
+		<div class="bg-circle circle-3"></div>
+
+		<!-- Login Card -->
+		<div class="login-card">
+			<!-- Login Header -->
+			<div class="login-header">
+				<div class="login-icon">
+					<i class="fas fa-sign-in-alt"></i>
+				</div>
+				<h1 class="login-title">Welcome Back</h1>
+				<p class="login-subtitle">Sign in to access your KrishiVistaar dashboard</p>
+			</div>
+
+			<!-- Error/Success Messages -->
+			<div th:if="${param.error}" class="alert-modern alert-error">
+				<i class="fas fa-exclamation-circle"></i>
+				<span>Invalid email or password. Please try again.</span>
+			</div>
+
+			<div th:if="${param.logout}" class="alert-modern alert-success">
+				<i class="fas fa-check-circle"></i>
+				<span>You have been logged out successfully.</span>
+			</div>
+
+			<!-- Login Form -->
+			<form th:action="@{/login}" method="post" id="loginForm">
+				<!-- Email Field -->
+				<div class="form-group-modern">
+					<label for="username" class="form-label-modern">
+						<i class="fas fa-envelope"></i> Email Address
+					</label>
+					<div class="input-with-icon">
+						<i class="fas fa-envelope input-icon"></i>
+						<input type="email" class="form-control-modern" id="username" name="username" required
+							placeholder="your.email@example.com" autocomplete="email">
+					</div>
+				</div>
+
+				<!-- Password Field -->
+				<div class="form-group-modern">
+					<label for="password" class="form-label-modern">
+						<i class="fas fa-lock"></i> Password
+					</label>
+					<div class="input-with-icon">
+						<i class="fas fa-lock input-icon"></i>
+						<input type="password" class="form-control-modern" id="password" name="password" required
+							placeholder="Enter your password" autocomplete="current-password">
+						<button type="button" class="password-toggle" id="togglePassword">
+							<i class="fas fa-eye"></i>
+						</button>
+					</div>
+				</div>
+
+				<!-- Form Options -->
+				<div class="form-options">
+					<div class="form-check-modern">
+						<input type="checkbox" class="form-check-input" id="rememberMe" name="remember-me">
+						<label class="form-check-label" for="rememberMe">Remember me</label>
+						<span class="checkmark"></span>
+					</div>
+					<a href="#" class="forgot-password">Forgot Password?</a>
+				</div>
+
+				<!-- Submit Button -->
+				<button type="submit" class="btn-modern btn-primary-modern pulse" id="loginButton">
+					<span id="loginText">Sign In</span>
+					<div class="loading-spinner" id="loginSpinner"></div>
+				</button>
+
+				<!-- Divider -->
+				<div class="divider">
+					<div class="divider-line"></div>
+					<div class="divider-text">or continue with</div>
+					<div class="divider-line"></div>
+				</div>
+
+				<!-- Google Sign In -->
+				<button type="button" class="btn-modern btn-google">
+					<i class="fab fa-google"></i> Sign in with Google
+				</button>
+
+				<!-- Register Link -->
+				<div class="register-link">
+					<p>Don't have an account? <a href="/public/register">Create an account</a></p>
+				</div>
+			</form>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="footer-modern">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 mb-4 mb-lg-0">
+					<a href="#" class="footer-logo">KrishiVistaar</a>
+					<p class="mb-3" style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">
+						Empowering farmers with technology, knowledge, and resources for sustainable agriculture and
+						better livelihoods.
+					</p>
+					<div class="social-icons">
+						<a href="#"><i class="fab fa-facebook-f"></i></a>
+						<a href="#"><i class="fab fa-twitter"></i></a>
+						<a href="#"><i class="fab fa-instagram"></i></a>
+						<a href="#"><i class="fab fa-youtube"></i></a>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+					<div class="footer-links">
+						<h5>Quick Links</h5>
+						<ul>
+							<li><a href="/">Home</a></li>
+							<li><a href="#">About Us</a></li>
+							<li><a href="#">Services</a></li>
+							<li><a href="#">Resources</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+					<div class="footer-links">
+						<h5>Our Services</h5>
+						<ul>
+							<li><a href="#">Smart Farming</a></li>
+							<li><a href="#">Market Access</a></li>
+							<li><a href="#">Weather Alerts</a></li>
+							<li><a href="#">Expert Advisory</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-4">
+					<div class="footer-links">
+						<h5>Contact Info</h5>
+						<ul>
+							<li><i class="fas fa-phone-alt me-2"></i> Helpline: 1800-XXX-XXXX</li>
+							<li><i class="fas fa-envelope me-2"></i> support@krishivistaar.com</li>
+							<li><i class="fas fa-map-marker-alt me-2"></i> Hyderabad, Telangana</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="copyright">
+				<p>&copy; 2023 KrishiVistaar. All rights reserved.</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Bootstrap JS Bundle with Popper -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Login Page Script -->
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			// Password toggle functionality
+			const togglePassword = document.getElementById('togglePassword');
+			const passwordInput = document.getElementById('password');
+			const eyeIcon = togglePassword.querySelector('i');
+
+			togglePassword.addEventListener('click', function () {
+				const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+				passwordInput.setAttribute('type', type);
+
+				// Toggle eye icon
+				if (type === 'text') {
+					eyeIcon.classList.remove('fa-eye');
+					eyeIcon.classList.add('fa-eye-slash');
+				} else {
+					eyeIcon.classList.remove('fa-eye-slash');
+					eyeIcon.classList.add('fa-eye');
+				}
+			});
+
+			// Form submission with loading state
+			const loginForm = document.getElementById('loginForm');
+			const loginButton = document.getElementById('loginButton');
+			const loginText = document.getElementById('loginText');
+			const loginSpinner = document.getElementById('loginSpinner');
+
+			loginForm.addEventListener('submit', function (e) {
+				// Basic validation
+				const email = document.getElementById('username').value;
+				const password = document.getElementById('password').value;
+
+				if (!email || !password) {
+					e.preventDefault();
+					showError('Please fill in all required fields');
+					return;
+				}
+
+				// Email validation
+				const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!emailRegex.test(email)) {
+					e.preventDefault();
+					showError('Please enter a valid email address');
+					return;
+				}
+
+				// Show loading state
+				loginText.textContent = 'Signing In...';
+				loginSpinner.style.display = 'block';
+				loginButton.disabled = true;
+				loginButton.classList.remove('pulse');
+
+				// In a real app, the form would submit here
+				// For demo purposes, we'll simulate a delay
+				setTimeout(() => {
+					// Remove loading state after form would have submitted
+					loginText.textContent = 'Sign In';
+					loginSpinner.style.display = 'none';
+					loginButton.disabled = false;
+					loginButton.classList.add('pulse');
+				}, 2000);
+			});
+
+			function showError(message) {
+				// Check if error alert already exists
+				let errorAlert = document.querySelector('.alert-error');
+
+				if (!errorAlert) {
+					// Create error alert
+					errorAlert = document.createElement('div');
+					errorAlert.className = 'alert-modern alert-error';
+					errorAlert.innerHTML = `
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>${message}</span>
+                    `;
+
+					// Insert after the header
+					const loginHeader = document.querySelector('.login-header');
+					loginHeader.parentNode.insertBefore(errorAlert, loginHeader.nextSibling);
+
+					// Remove after 5 seconds
+					setTimeout(() => {
+						errorAlert.remove();
+					}, 5000);
+				}
+			}
+
+			// Google sign in button
+			const googleButton = document.querySelector('.btn-google');
+			googleButton.addEventListener('click', function () {
+				// In a real app, this would trigger Google OAuth
+				alert('Google sign-in would be implemented here');
+			});
+
+			// Forgot password link
+			const forgotPasswordLink = document.querySelector('.forgot-password');
+			forgotPasswordLink.addEventListener('click', function (e) {
+				e.preventDefault();
+				// In a real app, this would open a password reset modal or page
+				alert('Password reset functionality would be implemented here');
+			});
+
+			// Add focus effects to form inputs
+			const formInputs = document.querySelectorAll('.form-control-modern');
+			formInputs.forEach(input => {
+				input.addEventListener('focus', function () {
+					this.parentElement.classList.add('focused');
+				});
+
+				input.addEventListener('blur', function () {
+					if (!this.value) {
+						this.parentElement.classList.remove('focused');
+					}
+				});
+			});
+
+			// Add floating animation to login card on hover
+			const loginCard = document.querySelector('.login-card');
+			loginCard.addEventListener('mouseenter', function () {
+				this.style.transform = 'translateY(-10px)';
+				this.style.transition = 'transform 0.3s ease';
+			});
+
+			loginCard.addEventListener('mouseleave', function () {
+				this.style.transform = 'translateY(0)';
+			});
+
+			// Auto-focus on email field if there's an error
+			if (document.querySelector('.alert-error')) {
+				document.getElementById('username').focus();
+			}
+		});
+	</script>
+</body>
+
+</html>

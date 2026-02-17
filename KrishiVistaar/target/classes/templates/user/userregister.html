@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>KrishiVistaar | Farmer Registration</title>
+
+	<!-- Bootstrap 5 CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<!-- Google Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+		rel="stylesheet">
+
+	<style>
+		:root {
+			--primary-gradient: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+			--secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			--accent-color: #00c9a7;
+			--dark-color: #1a3c34;
+			--light-color: #f8fdfb;
+			--shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+			--card-bg: rgba(255, 255, 255, 0.95);
+			--glass-bg: rgba(255, 255, 255, 0.15);
+			--glass-border: rgba(255, 255, 255, 0.2);
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: var(--light-color);
+			color: var(--dark-color);
+			overflow-x: hidden;
+			min-height: 100vh;
+			background-image:
+				radial-gradient(circle at 10% 20%, rgba(150, 201, 61, 0.05) 0%, transparent 20%),
+				radial-gradient(circle at 90% 80%, rgba(0, 176, 155, 0.05) 0%, transparent 20%);
+		}
+
+		/* Modern Navbar */
+		.navbar-modern {
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			box-shadow: var(--shadow);
+			padding: 1rem 0;
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+		}
+
+		.navbar-brand-modern {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.8rem;
+			background: var(--primary-gradient);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.navbar-brand-modern i {
+			font-size: 2rem;
+		}
+
+		.nav-link-modern {
+			font-weight: 500;
+			color: var(--dark-color) !important;
+			margin: 0 8px;
+			padding: 8px 16px !important;
+			border-radius: 50px;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		.nav-link-modern:hover {
+			color: var(--accent-color) !important;
+			background: rgba(0, 201, 167, 0.1);
+		}
+
+		.nav-link-modern.active {
+			background: var(--primary-gradient);
+			color: white !important;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.nav-link-modern.active:hover {
+			color: white !important;
+		}
+
+		.btn-register-nav {
+			background: var(--primary-gradient);
+			color: white !important;
+			border-radius: 50px;
+			padding: 10px 25px !important;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.btn-register-nav:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.4);
+		}
+
+		/* Hero Section */
+		.hero-section {
+			padding: 100px 0 60px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero-bg {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: var(--primary-gradient);
+			opacity: 0.03;
+			z-index: -1;
+		}
+
+		.hero-title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 3.2rem;
+			background: var(--primary-gradient);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			line-height: 1.2;
+			margin-bottom: 1rem;
+		}
+
+		.hero-subtitle {
+			font-size: 1.2rem;
+			color: #5a6d6a;
+			max-width: 600px;
+			margin-bottom: 2rem;
+		}
+
+		.feature-icon {
+			width: 60px;
+			height: 60px;
+			background: var(--primary-gradient);
+			border-radius: 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 1.5rem;
+			margin-bottom: 15px;
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.3);
+		}
+
+		/* Form Container */
+		.form-container {
+			background: var(--card-bg);
+			backdrop-filter: blur(10px);
+			border-radius: 20px;
+			box-shadow: var(--shadow);
+			padding: 40px;
+			margin-bottom: 50px;
+			border: 1px solid rgba(255, 255, 255, 0.8);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.form-container::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 5px;
+			background: var(--primary-gradient);
+		}
+
+		.section-title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			font-size: 1.5rem;
+			color: var(--dark-color);
+			margin-bottom: 1.5rem;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.section-title::after {
+			content: '';
+			flex: 1;
+			height: 2px;
+			background: linear-gradient(to right, var(--accent-color), transparent);
+		}
+
+		.form-label-modern {
+			font-weight: 600;
+			color: var(--dark-color);
+			margin-bottom: 8px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.form-label-modern i {
+			color: var(--accent-color);
+			font-size: 0.9rem;
+		}
+
+		.form-control-modern {
+			border: 2px solid #e9ecef;
+			border-radius: 12px;
+			padding: 14px 18px;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			background: white;
+		}
+
+		.form-control-modern:focus {
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.25);
+			background: white;
+		}
+
+		.form-select-modern {
+			border: 2px solid #e9ecef;
+			border-radius: 12px;
+			padding: 14px 18px;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			background: white;
+			cursor: pointer;
+		}
+
+		.form-select-modern:focus {
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.25);
+		}
+
+		/* Progress Indicator */
+		.progress-container {
+			display: flex;
+			justify-content: space-between;
+			position: relative;
+			margin-bottom: 50px;
+			max-width: 800px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		.progress-container::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 0;
+			transform: translateY(-50%);
+			height: 3px;
+			width: 100%;
+			background: #e9ecef;
+			z-index: 1;
+		}
+
+		.progress-bar {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			transform: translateY(-50%);
+			height: 3px;
+			width: 0%;
+			background: var(--accent-color);
+			z-index: 2;
+			transition: width 0.4s ease;
+		}
+
+		.progress-step {
+			width: 40px;
+			height: 40px;
+			background: white;
+			border: 3px solid #e9ecef;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: 600;
+			color: #adb5bd;
+			position: relative;
+			z-index: 3;
+			transition: all 0.3s ease;
+		}
+
+		.progress-step.active {
+			border-color: var(--accent-color);
+			background: var(--accent-color);
+			color: white;
+			box-shadow: 0 5px 15px rgba(0, 201, 167, 0.4);
+		}
+
+		.step-label {
+			position: absolute;
+			top: 45px;
+			font-size: 0.9rem;
+			color: #adb5bd;
+			white-space: nowrap;
+			font-weight: 500;
+		}
+
+		.step-label.active {
+			color: var(--accent-color);
+			font-weight: 600;
+		}
+
+		/* Form Sections */
+		.form-step {
+			display: none;
+			animation: fadeIn 0.5s ease;
+		}
+
+		.form-step.active {
+			display: block;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* Buttons */
+		.btn-modern {
+			padding: 14px 32px;
+			border-radius: 12px;
+			font-weight: 600;
+			font-size: 1rem;
+			transition: all 0.3s ease;
+			border: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+		}
+
+		.btn-primary-modern {
+			background: var(--primary-gradient);
+			color: white;
+			box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+		}
+
+		.btn-primary-modern:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 20px rgba(0, 176, 155, 0.4);
+			color: white;
+		}
+
+		.btn-secondary-modern {
+			background: white;
+			color: var(--dark-color);
+			border: 2px solid #e9ecef;
+		}
+
+		.btn-secondary-modern:hover {
+			background: #f8f9fa;
+			border-color: #dee2e6;
+			transform: translateY(-3px);
+			color: var(--dark-color);
+		}
+
+		.btn-next {
+			min-width: 150px;
+		}
+
+		/* Form Navigation */
+		.form-navigation {
+			display: flex;
+			justify-content: space-between;
+			margin-top: 40px;
+			padding-top: 30px;
+			border-top: 1px solid #e9ecef;
+		}
+
+		/* Success Message */
+		.success-card {
+			text-align: center;
+			padding: 60px 40px;
+			background: white;
+			border-radius: 20px;
+			box-shadow: var(--shadow);
+			animation: fadeIn 0.8s ease;
+			display: none;
+		}
+
+		.success-icon {
+			width: 100px;
+			height: 100px;
+			background: var(--primary-gradient);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 3rem;
+			margin: 0 auto 30px;
+			box-shadow: 0 10px 30px rgba(0, 176, 155, 0.3);
+		}
+
+		/* Footer */
+		.footer-modern {
+			background: var(--dark-color);
+			color: white;
+			padding: 60px 0 30px;
+			margin-top: 80px;
+		}
+
+		.footer-logo {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.8rem;
+			color: white;
+			margin-bottom: 20px;
+			display: inline-block;
+		}
+
+		.footer-links h5 {
+			color: white;
+			font-weight: 600;
+			margin-bottom: 20px;
+			position: relative;
+			padding-bottom: 10px;
+		}
+
+		.footer-links h5::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 40px;
+			height: 3px;
+			background: var(--accent-color);
+		}
+
+		.footer-links ul {
+			list-style: none;
+			padding: 0;
+		}
+
+		.footer-links ul li {
+			margin-bottom: 10px;
+		}
+
+		.footer-links ul li a {
+			color: rgba(255, 255, 255, 0.7);
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.footer-links ul li a:hover {
+			color: white;
+			padding-left: 5px;
+		}
+
+		.social-icons {
+			display: flex;
+			gap: 15px;
+			margin-top: 20px;
+		}
+
+		.social-icons a {
+			width: 40px;
+			height: 40px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+
+		.social-icons a:hover {
+			background: var(--accent-color);
+			transform: translateY(-5px);
+		}
+
+		.copyright {
+			text-align: center;
+			padding-top: 30px;
+			margin-top: 50px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: rgba(255, 255, 255, 0.6);
+			font-size: 0.9rem;
+		}
+
+		/* Responsive Design */
+		@media (max-width: 992px) {
+			.hero-title {
+				font-size: 2.5rem;
+			}
+
+			.form-container {
+				padding: 30px;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.hero-title {
+				font-size: 2rem;
+			}
+
+			.hero-section {
+				padding: 80px 0 40px;
+			}
+
+			.form-container {
+				padding: 25px;
+			}
+
+			.form-navigation {
+				flex-direction: column;
+				gap: 15px;
+			}
+
+			.btn-modern {
+				width: 100%;
+			}
+
+			.progress-step {
+				width: 35px;
+				height: 35px;
+				font-size: 0.9rem;
+			}
+
+			.step-label {
+				font-size: 0.8rem;
+			}
+		}
+
+		/* Custom Checkbox */
+		.form-check-modern {
+			position: relative;
+			padding-left: 35px;
+			margin-bottom: 15px;
+			cursor: pointer;
+		}
+
+		.form-check-modern input {
+			position: absolute;
+			opacity: 0;
+			cursor: pointer;
+		}
+
+		.checkmark {
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 24px;
+			width: 24px;
+			background-color: #fff;
+			border: 2px solid #ddd;
+			border-radius: 6px;
+			transition: all 0.3s ease;
+		}
+
+		.form-check-modern:hover input~.checkmark {
+			border-color: var(--accent-color);
+		}
+
+		.form-check-modern input:checked~.checkmark {
+			background: var(--primary-gradient);
+			border-color: transparent;
+		}
+
+		.checkmark:after {
+			content: "";
+			position: absolute;
+			display: none;
+		}
+
+		.form-check-modern input:checked~.checkmark:after {
+			display: block;
+		}
+
+		.form-check-modern .checkmark:after {
+			left: 8px;
+			top: 4px;
+			width: 6px;
+			height: 10px;
+			border: solid white;
+			border-width: 0 2px 2px 0;
+			transform: rotate(45deg);
+		}
+
+		/* Floating Animation */
+		@keyframes float {
+
+			0%,
+			100% {
+				transform: translateY(0);
+			}
+
+			50% {
+				transform: translateY(-10px);
+			}
+		}
+
+		.floating {
+			animation: float 5s ease-in-out infinite;
+		}
+
+		/* Additional decorative elements */
+		.decorative-circle {
+			position: absolute;
+			border-radius: 50%;
+			background: var(--primary-gradient);
+			opacity: 0.05;
+			z-index: -1;
+		}
+
+		.circle-1 {
+			width: 300px;
+			height: 300px;
+			top: -150px;
+			right: -150px;
+		}
+
+		.circle-2 {
+			width: 200px;
+			height: 200px;
+			bottom: -100px;
+			left: -100px;
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Modern Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-modern">
+		<div class="container">
+			<a class="navbar-brand-modern" href="/">
+				<i class="fas fa-seedling"></i> KrishiVistaar
+			</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto align-items-center">
+					<li class="nav-item">
+						<a class="nav-link-modern" href="/"><i class="fas fa-home"></i> Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-info-circle"></i> About</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-leaf"></i> Services</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-phone-alt"></i> Contact</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link-modern" href="#"><i class="fas fa-sign-in-alt"></i> Login</a>
+					</li>
+					<li class="nav-item ms-2">
+						<a class="nav-link-modern btn-register-nav" href="#form-container">
+							<i class="fas fa-user-plus"></i> Register
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Hero Section -->
+	<section class="hero-section">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-6">
+					<h1 class="hero-title">Join KrishiVistaar Today</h1>
+					<p class="hero-subtitle">Register to access cutting-edge agricultural technology, expert guidance,
+						and a community of progressive farmers. Transform your farming journey with data-driven
+						insights.</p>
+
+					<div class="row mt-4">
+						<div class="col-md-6 mb-3">
+							<div class="d-flex">
+								<div class="feature-icon">
+									<i class="fas fa-chart-line"></i>
+								</div>
+								<div class="ms-3">
+									<h5 class="mb-1">Smart Analytics</h5>
+									<p class="small mb-0">Data-driven insights for better yields</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<div class="d-flex">
+								<div class="feature-icon">
+									<i class="fas fa-users"></i>
+								</div>
+								<div class="ms-3">
+									<h5 class="mb-1">Expert Community</h5>
+									<p class="small mb-0">Connect with agricultural experts</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="position-relative floating">
+						<div class="decorative-circle circle-1"></div>
+						<div class="decorative-circle circle-2"></div>
+						<div class="form-container" id="form-container">
+							<!-- Success Message -->
+							<div class="success-card" id="successCard">
+								<div class="success-icon">
+									<i class="fas fa-check"></i>
+								</div>
+								<h2 class="mb-3">Registration Successful!</h2>
+								<p class="mb-4">Welcome to KrishiVistaar. Your account has been created successfully.
+									Check your email for verification.</p>
+								<a href="#" class="btn btn-primary-modern btn-modern">
+									<i class="fas fa-tachometer-alt"></i> Go to Dashboard
+								</a>
+							</div>
+
+							<!-- Registration Form -->
+							<form th:action="@{/saveuser}" th:object="${user}" method="post" id="registrationForm">
+								<!-- Progress Indicator -->
+								<div class="progress-container">
+									<div class="progress-bar" id="progressBar"></div>
+									<div class="progress-step active" id="step1">
+										1
+										<span class="step-label active">Personal</span>
+									</div>
+									<div class="progress-step" id="step2">
+										2
+										<span class="step-label">Address</span>
+									</div>
+									<div class="progress-step" id="step3">
+										3
+										<span class="step-label">Farm</span>
+									</div>
+									<div class="progress-step" id="step4">
+										4
+										<span class="step-label">Preferences</span>
+									</div>
+								</div>
+
+								<!-- Step 1: Personal Details -->
+								<div class="form-step active" id="step1Form">
+									<h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Information
+									</h3>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="fullName" class="form-label-modern">
+												<i class="fas fa-user"></i> Full Name
+											</label>
+											<input type="text" class="form-control form-control-modern" id="fullName"
+												th:field="*{fullName}" required placeholder="Enter your full name">
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="mobileNumber" class="form-label-modern">
+												<i class="fas fa-mobile-alt"></i> Mobile Number
+											</label>
+											<input type="tel" class="form-control form-control-modern" id="mobileNumber"
+												th:field="*{mobileNumber}" required pattern="[0-9]{10}"
+												placeholder="10-digit mobile number">
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="email" class="form-label-modern">
+												<i class="fas fa-envelope"></i> Email Address
+											</label>
+											<input type="email" class="form-control form-control-modern" id="email"
+												th:field="*{email}" required placeholder="your.email@example.com">
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="password" class="form-label-modern">
+												<i class="fas fa-lock"></i> Password
+											</label>
+											<input type="password" class="form-control form-control-modern"
+												id="password" th:field="*{password}" required minlength="6"
+												placeholder="Minimum 6 characters">
+										</div>
+									</div>
+
+									<div class="form-navigation">
+										<div></div>
+										<button type="button" class="btn btn-primary-modern btn-modern btn-next"
+											id="next1">
+											Next <i class="fas fa-arrow-right"></i>
+										</button>
+									</div>
+								</div>
+
+								<!-- Step 2: Address Details -->
+								<div class="form-step" id="step2Form">
+									<h3 class="section-title"><i class="fas fa-map-marked-alt"></i> Address Details</h3>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="village" class="form-label-modern">
+												<i class="fas fa-home"></i> Village/Town
+											</label>
+											<input type="text" class="form-control form-control-modern" id="village"
+												th:field="*{village}" required placeholder="Enter your village/town">
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="mandal" class="form-label-modern">
+												<i class="fas fa-map-pin"></i> Mandal/Block
+											</label>
+											<input type="text" class="form-control form-control-modern" id="mandal"
+												th:field="*{mandal}" required placeholder="Enter mandal/block">
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="district" class="form-label-modern">
+												<i class="fas fa-globe"></i> District
+											</label>
+											<input type="text" class="form-control form-control-modern" id="district"
+												th:field="*{district}" required placeholder="Enter your district">
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="state" class="form-label-modern">
+												<i class="fas fa-landmark"></i> State
+											</label>
+											<select class="form-select form-select-modern" id="state"
+												th:field="*{state}" required>
+												<option value="">Select State</option>
+												<option value="Andhra Pradesh">Andhra Pradesh</option>
+												<option value="Telangana">Telangana</option>
+												<option value="Karnataka">Karnataka</option>
+												<option value="Tamil Nadu">Tamil Nadu</option>
+												<option value="Maharashtra">Maharashtra</option>
+												<option value="Uttar Pradesh">Uttar Pradesh</option>
+												<option value="Odisha">Odisha</option>
+												<option value="Other">Other</option>
+											</select>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="pincode" class="form-label-modern">
+												<i class="fas fa-mail-bulk"></i> Pincode
+											</label>
+											<input type="text" class="form-control form-control-modern" id="pincode"
+												th:field="*{pincode}" required pattern="[0-9]{6}"
+												placeholder="6-digit pincode">
+										</div>
+									</div>
+
+									<div class="form-navigation">
+										<button type="button" class="btn btn-secondary-modern btn-modern" id="prev2">
+											<i class="fas fa-arrow-left"></i> Back
+										</button>
+										<button type="button" class="btn btn-primary-modern btn-modern btn-next"
+											id="next2">
+											Next <i class="fas fa-arrow-right"></i>
+										</button>
+									</div>
+								</div>
+
+								<!-- Step 3: Farm Details -->
+								<div class="form-step" id="step3Form">
+									<h3 class="section-title"><i class="fas fa-tractor"></i> Farm Details</h3>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="landArea" class="form-label-modern">
+												<i class="fas fa-ruler-combined"></i> Land Area (Acres)
+											</label>
+											<input type="number" step="0.01" class="form-control form-control-modern"
+												id="landArea" th:field="*{landArea}" required min="0"
+												placeholder="e.g. 5.5">
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="landType" class="form-label-modern">
+												<i class="fas fa-water"></i> Land Type
+											</label>
+											<select class="form-select form-select-modern" id="landType"
+												th:field="*{landType}" required>
+												<option value="">Select Land Type</option>
+												<option value="Irrigated">Irrigated</option>
+												<option value="Rainfed">Rainfed</option>
+												<option value="Mixed">Mixed</option>
+												<option value="Other">Other</option>
+											</select>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="soilType" class="form-label-modern">
+												<i class="fas fa-mountain"></i> Soil Type
+											</label>
+											<select class="form-select form-select-modern" id="soilType"
+												th:field="*{soilType}" required>
+												<option value="">Select Soil Type</option>
+												<option value="Alluvial">Alluvial</option>
+												<option value="Black">Black (Regur)</option>
+												<option value="Red">Red</option>
+												<option value="Laterite">Laterite</option>
+												<option value="Other">Other</option>
+											</select>
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="primaryCrop" class="form-label-modern">
+												<i class="fas fa-seedling"></i> Primary Crop
+											</label>
+											<select class="form-select form-select-modern" id="primaryCrop"
+												th:field="*{primaryCrop}" required>
+												<option value="">Select Primary Crop</option>
+												<option value="Rice">Rice</option>
+												<option value="Wheat">Wheat</option>
+												<option value="Cotton">Cotton</option>
+												<option value="Sugarcane">Sugarcane</option>
+												<option value="Vegetables">Vegetables</option>
+												<option value="Other">Other</option>
+											</select>
+										</div>
+									</div>
+
+									<div class="form-navigation">
+										<button type="button" class="btn btn-secondary-modern btn-modern" id="prev3">
+											<i class="fas fa-arrow-left"></i> Back
+										</button>
+										<button type="button" class="btn btn-primary-modern btn-modern btn-next"
+											id="next3">
+											Next <i class="fas fa-arrow-right"></i>
+										</button>
+									</div>
+								</div>
+
+								<!-- Step 4: Preferences & Submit -->
+								<div class="form-step" id="step4Form">
+									<h3 class="section-title"><i class="fas fa-cogs"></i> Preferences & Account Setup
+									</h3>
+
+									<div class="row">
+										<div class="col-md-6 mb-4">
+											<label for="languagePreference" class="form-label-modern">
+												<i class="fas fa-language"></i> Language Preference
+											</label>
+											<select class="form-select form-select-modern" id="languagePreference"
+												th:field="*{languagePreference}" required>
+												<option value="">Select Language</option>
+												<option value="English">English</option>
+												<option value="Hindi">Hindi</option>
+												<option value="Telugu">Telugu</option>
+												<option value="Odia">Odia</option>
+												<option value="Other">Other</option>
+											</select>
+										</div>
+
+										<div class="col-md-6 mb-4">
+											<label for="role" class="form-label-modern">
+												<i class="fas fa-user-tag"></i> User Role
+											</label>
+											<select class="form-select form-select-modern" id="role" th:field="*{role}"
+												required>
+												<option value="">Select Role</option>
+												<option value="FARMER">Farmer</option>
+												<option value="AGENT">Krishi Agent</option>
+												<option value="DEALER">Input Dealer</option>
+												<option value="EXPERT">Agricultural Expert</option>
+											</select>
+										</div>
+									</div>
+
+
+
+									<div class="form-navigation">
+										<button type="button" class="btn btn-secondary-modern btn-modern" id="prev4">
+											<i class="fas fa-arrow-left"></i> Back
+										</button>
+										<button type="submit" class="btn btn-primary-modern btn-modern" id="submitBtn">
+											<i class="fas fa-user-plus"></i> Complete Registration
+										</button>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer class="footer-modern">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 mb-5 mb-lg-0">
+					<a href="#" class="footer-logo">KrishiVistaar</a>
+					<p class="mb-4" style="color: rgba(255, 255, 255, 0.7);">Empowering farmers with technology,
+						knowledge, and resources for sustainable agriculture and better livelihoods.</p>
+					<div class="social-icons">
+						<a href="#"><i class="fab fa-facebook-f"></i></a>
+						<a href="#"><i class="fab fa-twitter"></i></a>
+						<a href="#"><i class="fab fa-instagram"></i></a>
+						<a href="#"><i class="fab fa-youtube"></i></a>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+					<div class="footer-links">
+						<h5>Quick Links</h5>
+						<ul>
+							<li><a href="#">Home</a></li>
+							<li><a href="#">About Us</a></li>
+							<li><a href="#">Services</a></li>
+							<li><a href="#">Resources</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+					<div class="footer-links">
+						<h5>Our Services</h5>
+						<ul>
+							<li><a href="#">Smart Farming</a></li>
+							<li><a href="#">Market Access</a></li>
+							<li><a href="#">Weather Alerts</a></li>
+							<li><a href="#">Expert Advisory</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-links">
+						<h5>Contact Info</h5>
+						<ul>
+							<li><i class="fas fa-phone-alt me-2"></i> Farmer Helpline: 1800-XXX-XXXX</li>
+							<li><i class="fas fa-envelope me-2"></i> support@krishivistaar.com</li>
+							<li><i class="fas fa-map-marker-alt me-2"></i> Hyderabad, Telangana</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="copyright">
+				<p>&copy; 2023 KrishiVistaar. All rights reserved.</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Bootstrap JS Bundle with Popper -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Modern Form Script -->
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			// Multi-step form functionality
+			const steps = document.querySelectorAll('.progress-step');
+			const stepForms = document.querySelectorAll('.form-step');
+			const progressBar = document.getElementById('progressBar');
+			const nextButtons = document.querySelectorAll('.btn-next');
+			const prevButtons = document.querySelectorAll('[id^="prev"]');
+			let currentStep = 0;
+
+			// Initialize progress bar
+			updateProgressBar();
+
+			// Next button functionality
+			nextButtons.forEach(button => {
+				button.addEventListener('click', function () {
+					if (validateStep(currentStep)) {
+						if (currentStep < steps.length - 1) {
+							currentStep++;
+							updateFormDisplay();
+							updateProgressBar();
+
+							// Scroll to top of form on step change
+							document.getElementById('form-container').scrollIntoView({behavior: 'smooth', block: 'start'});
+						}
+					} else {
+						alert('Please fill all required fields correctly before proceeding.');
+					}
+				});
+			});
+
+			// Previous button functionality
+			prevButtons.forEach(button => {
+				button.addEventListener('click', function () {
+					if (currentStep > 0) {
+						currentStep--;
+						updateFormDisplay();
+						updateProgressBar();
+					}
+				});
+			});
+
+			// Update form display based on current step
+			function updateFormDisplay() {
+				stepForms.forEach((form, index) => {
+					if (index === currentStep) {
+						form.classList.add('active');
+					} else {
+						form.classList.remove('active');
+					}
+				});
+
+				steps.forEach((step, index) => {
+					if (index <= currentStep) {
+						step.classList.add('active');
+						step.querySelector('.step-label').classList.add('active');
+					} else {
+						step.classList.remove('active');
+						step.querySelector('.step-label').classList.remove('active');
+					}
+				});
+			}
+
+			// Update progress bar
+			function updateProgressBar() {
+				const progressPercentage = (currentStep / (steps.length - 1)) * 100;
+				progressBar.style.width = `${progressPercentage}%`;
+			}
+
+			// Validate current step
+			function validateStep(stepIndex) {
+				const currentForm = stepForms[stepIndex];
+				const requiredInputs = currentForm.querySelectorAll('[required]');
+				let isValid = true;
+
+				requiredInputs.forEach(input => {
+					if (!input.value.trim()) {
+						isValid = false;
+						input.classList.add('is-invalid');
+					} else {
+						input.classList.remove('is-invalid');
+					}
+
+					// Specific validation for email
+					if (input.type === 'email' && input.value) {
+						const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+						if (!emailRegex.test(input.value)) {
+							isValid = false;
+							input.classList.add('is-invalid');
+						}
+					}
+
+					// Specific validation for mobile
+					if (input.id === 'mobileNumber' && input.value) {
+						const mobileRegex = /^[0-9]{10}$/;
+						if (!mobileRegex.test(input.value)) {
+							isValid = false;
+							input.classList.add('is-invalid');
+						}
+					}
+
+					// Specific validation for pincode
+					if (input.id === 'pincode' && input.value) {
+						const pincodeRegex = /^[0-9]{6}$/;
+						if (!pincodeRegex.test(input.value)) {
+							isValid = false;
+							input.classList.add('is-invalid');
+						}
+					}
+				});
+
+				return isValid;
+			}
+
+
+			// Real-time validation for inputs
+			document.querySelectorAll('input, select').forEach(input => {
+				input.addEventListener('blur', function () {
+					if (this.hasAttribute('required') && !this.value.trim()) {
+						this.classList.add('is-invalid');
+					} else {
+						this.classList.remove('is-invalid');
+					}
+				});
+
+				input.addEventListener('input', function () {
+					if (this.value.trim()) {
+						this.classList.remove('is-invalid');
+					}
+				});
+			});
+
+			// Add floating animation to form container
+			const formContainer = document.querySelector('.floating');
+			if (formContainer) {
+				// Already animated via CSS
+			}
+
+			// Add smooth scroll for navigation
+			document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+				anchor.addEventListener('click', function (e) {
+					e.preventDefault();
+
+					const targetId = this.getAttribute('href');
+					if (targetId === '#') return;
+
+					const targetElement = document.querySelector(targetId);
+					if (targetElement) {
+						window.scrollTo({
+							top: targetElement.offsetTop - 80,
+							behavior: 'smooth'
+						});
+					}
+				});
+			});
+		});
+	</script>
+</body>
+
+</html>

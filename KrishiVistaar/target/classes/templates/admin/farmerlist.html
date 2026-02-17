@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>KrishiVistaar | Admin Dashboard</title>
+
+	<!-- Bootstrap 5 CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<!-- Google Fonts -->
+	<link
+		href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+		rel="stylesheet">
+	<!-- Chart.js -->
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+	<!-- jQuery -->
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+	<!-- DataTables CSS -->
+	<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+
+	<!-- DataTables JS -->
+	<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+	<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+
+
+	<style>
+		:root {
+			--primary-gradient: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+			--secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			--accent-color: #00c9a7;
+			--dark-color: #1a3c34;
+			--light-color: #f8fdfb;
+			--sidebar-width: 280px;
+			--sidebar-collapsed-width: 80px;
+			--navbar-height: 70px;
+			--shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+			--card-bg: rgba(255, 255, 255, 0.95);
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: var(--light-color);
+			color: var(--dark-color);
+			overflow-x: hidden;
+			background-image:
+				radial-gradient(circle at 10% 20%, rgba(150, 201, 61, 0.05) 0%, transparent 20%),
+				radial-gradient(circle at 90% 80%, rgba(0, 176, 155, 0.05) 0%, transparent 20%);
+		}
+
+		/* Top Navbar */
+		.top-navbar {
+			position: fixed;
+			top: 0;
+			left: var(--sidebar-width);
+			right: 0;
+			height: var(--navbar-height);
+			background: rgba(255, 255, 255, 0.95);
+			backdrop-filter: blur(10px);
+			box-shadow: var(--shadow);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 30px;
+			z-index: 999;
+			transition: left 0.3s ease;
+		}
+
+		.top-navbar.sidebar-collapsed {
+			left: var(--sidebar-collapsed-width);
+		}
+
+		.navbar-left {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+		}
+
+		.menu-toggle {
+			background: none;
+			border: none;
+			font-size: 1.5rem;
+			color: var(--dark-color);
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.menu-toggle:hover {
+			color: var(--accent-color);
+		}
+
+		.search-bar {
+			position: relative;
+		}
+
+		.search-bar input {
+			width: 350px;
+			padding: 10px 20px 10px 45px;
+			border: 2px solid #e9ecef;
+			border-radius: 50px;
+			font-size: 0.9rem;
+			transition: all 0.3s ease;
+		}
+
+		.search-bar input:focus {
+			outline: none;
+			border-color: var(--accent-color);
+			box-shadow: 0 0 0 0.25rem rgba(0, 201, 167, 0.15);
+		}
+
+		.search-bar i {
+			position: absolute;
+			left: 18px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #adb5bd;
+		}
+
+		.navbar-right {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+		}
+
+		.navbar-icon {
+			position: relative;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: #f8f9fa;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--dark-color);
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.navbar-icon:hover {
+			background: var(--accent-color);
+			color: white;
+		}
+
+		.navbar-icon .badge {
+			position: absolute;
+			top: -5px;
+			right: -5px;
+			background: #ff6b6b;
+			color: white;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.7rem;
+			font-weight: 600;
+		}
+
+		.user-profile {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 8px 15px;
+			border-radius: 50px;
+			background: #f8f9fa;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.user-profile:hover {
+			background: #e9ecef;
+		}
+
+		.user-avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: var(--primary-gradient);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: 600;
+		}
+
+		.user-info {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.user-name {
+			font-weight: 600;
+			font-size: 0.9rem;
+			color: var(--dark-color);
+		}
+
+		.user-role {
+			font-size: 0.75rem;
+			color: #6c757d;
+		}
+
+		/* Sidebar */
+		.sidebar {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: var(--sidebar-width);
+			height: 100vh;
+			background: var(--dark-color);
+			padding: 20px 0;
+			overflow-y: auto;
+			overflow-x: hidden;
+			transition: all 0.3s ease;
+			z-index: 1000;
+		}
+
+		.sidebar.collapsed {
+			width: var(--sidebar-collapsed-width);
+		}
+
+		.sidebar-logo {
+			padding: 20px 25px;
+			margin-bottom: 30px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.logo-icon {
+			width: 45px;
+			height: 45px;
+			background: var(--primary-gradient);
+			border-radius: 12px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 1.5rem;
+			flex-shrink: 0;
+		}
+
+		.logo-text {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 800;
+			font-size: 1.5rem;
+			color: white;
+			white-space: nowrap;
+			overflow: hidden;
+		}
+
+		.sidebar.collapsed .logo-text {
+			display: none;
+		}
+
+		.sidebar-menu {
+			padding: 0 15px;
+		}
+
+		.menu-section {
+			margin-bottom: 30px;
+		}
+
+		.menu-section-title {
+			padding: 0 15px;
+			margin-bottom: 10px;
+			font-size: 0.75rem;
+			font-weight: 600;
+			color: rgba(255, 255, 255, 0.5);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.sidebar.collapsed .menu-section-title {
+			display: none;
+		}
+
+		.menu-item {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			padding: 12px 15px;
+			margin-bottom: 5px;
+			border-radius: 12px;
+			color: rgba(255, 255, 255, 0.7);
+			text-decoration: none;
+			transition: all 0.3s ease;
+			cursor: pointer;
+			position: relative;
+		}
+
+		.menu-item:hover {
+			background: rgba(255, 255, 255, 0.1);
+			color: white;
+		}
+
+		.menu-item.active {
+			background: var(--primary-gradient);
+			color: white;
+			box-shadow: 0 5px 15px rgba(0, 201, 167, 0.3);
+		}
+
+		.menu-item i {
+			font-size: 1.2rem;
+			width: 24px;
+			text-align: center;
+			flex-shrink: 0;
+		}
+
+		.menu-item span {
+			font-size: 0.95rem;
+			font-weight: 500;
+			white-space: nowrap;
+		}
+
+		.sidebar.collapsed .menu-item span {
+			display: none;
+		}
+
+		.menu-badge {
+			margin-left: auto;
+			background: #ff6b6b;
+			color: white;
+			padding: 2px 8px;
+			border-radius: 10px;
+			font-size: 0.7rem;
+			font-weight: 600;
+		}
+
+		.sidebar.collapsed .menu-badge {
+			display: none;
+		}
+
+		/* Main Content */
+		.main-content {
+			margin-left: var(--sidebar-width);
+			margin-top: var(--navbar-height);
+			padding: 30px;
+			min-height: calc(100vh - var(--navbar-height));
+			transition: margin-left 0.3s ease;
+		}
+
+		.main-content.sidebar-collapsed {
+			margin-left: var(--sidebar-collapsed-width);
+		}
+
+		/* Page Header */
+		.page-header {
+			margin-bottom: 30px;
+		}
+
+		.page-title {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			font-size: 2rem;
+			color: var(--dark-color);
+			margin-bottom: 5px;
+		}
+
+		.page-breadcrumb {
+			color: #6c757d;
+			font-size: 0.9rem;
+		}
+
+		.page-breadcrumb a {
+			color: var(--accent-color);
+			text-decoration: none;
+		}
+
+		/* Stats Cards */
+		.stats-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 25px;
+			margin-bottom: 30px;
+		}
+
+		.stat-card {
+			background: white;
+			border-radius: 16px;
+			padding: 25px;
+			box-shadow: var(--shadow);
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.stat-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+		}
+
+		.stat-card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 4px;
+			background: var(--primary-gradient);
+		}
+
+		.stat-card.purple::before {
+			background: var(--secondary-gradient);
+		}
+
+		.stat-card.orange::before {
+			background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+		}
+
+		.stat-card.blue::before {
+			background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+		}
+
+		.stat-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 15px;
+		}
+
+		.stat-icon {
+			width: 50px;
+			height: 50px;
+			border-radius: 12px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.5rem;
+			color: white;
+		}
+
+		.stat-card .stat-icon {
+			background: var(--primary-gradient);
+		}
+
+		.stat-card.purple .stat-icon {
+			background: var(--secondary-gradient);
+		}
+
+		.stat-card.orange .stat-icon {
+			background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+		}
+
+		.stat-card.blue .stat-icon {
+			background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+		}
+
+		.stat-trend {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			font-size: 0.85rem;
+			font-weight: 600;
+		}
+
+		.stat-trend.up {
+			color: #00c9a7;
+		}
+
+		.stat-trend.down {
+			color: #ff6b6b;
+		}
+
+		.stat-label {
+			font-size: 0.9rem;
+			color: #6c757d;
+			margin-bottom: 8px;
+		}
+
+		.stat-value {
+			font-size: 2rem;
+			font-weight: 700;
+			color: var(--dark-color);
+		}
+
+		/* Dashboard Cards */
+		.dashboard-card {
+			background: white;
+			border-radius: 16px;
+			padding: 25px;
+			box-shadow: var(--shadow);
+			margin-bottom: 25px;
+		}
+
+		.card-header-custom {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 20px;
+			padding-bottom: 15px;
+			border-bottom: 2px solid #f8f9fa;
+		}
+
+		.card-title {
+			font-weight: 700;
+			font-size: 1.2rem;
+			color: var(--dark-color);
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.card-title i {
+			color: var(--accent-color);
+		}
+
+		.card-action {
+			color: var(--accent-color);
+			text-decoration: none;
+			font-size: 0.9rem;
+			font-weight: 600;
+			transition: all 0.3s ease;
+		}
+
+		.card-action:hover {
+			color: var(--dark-color);
+		}
+
+		/* Table Styles */
+		.modern-table {
+			width: 100%;
+			border-collapse: separate;
+			border-spacing: 0 8px;
+		}
+
+		.modern-table thead th {
+			background: #f8f9fa;
+			padding: 12px 15px;
+			font-weight: 600;
+			font-size: 0.85rem;
+			color: var(--dark-color);
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			border: none;
+		}
+
+		.modern-table thead th:first-child {
+			border-radius: 8px 0 0 8px;
+		}
+
+		.modern-table thead th:last-child {
+			border-radius: 0 8px 8px 0;
+		}
+
+		.modern-table tbody tr {
+			background: white;
+			transition: all 0.3s ease;
+		}
+
+		.modern-table tbody tr:hover {
+			background: #f8f9fa;
+			transform: scale(1.01);
+		}
+
+		.modern-table tbody td {
+			padding: 15px;
+			border: none;
+			vertical-align: middle;
+		}
+
+		.modern-table tbody tr td:first-child {
+			border-radius: 8px 0 0 8px;
+		}
+
+		.modern-table tbody tr td:last-child {
+			border-radius: 0 8px 8px 0;
+		}
+
+		/* Status Badges */
+		.status-badge {
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-size: 0.8rem;
+			font-weight: 600;
+			display: inline-block;
+		}
+
+		.status-badge.active {
+			background: #d4edda;
+			color: #155724;
+		}
+
+		.status-badge.pending {
+			background: #fff3cd;
+			color: #856404;
+		}
+
+		.status-badge.inactive {
+			background: #f8d7da;
+			color: #721c24;
+		}
+
+		/* Action Buttons */
+		.action-btn {
+			width: 32px;
+			height: 32px;
+			border-radius: 8px;
+			border: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			margin: 0 3px;
+		}
+
+		.action-btn.view {
+			background: #e7f5ff;
+			color: #1971c2;
+		}
+
+		.action-btn.edit {
+			background: #d3f9d8;
+			color: #2f9e44;
+		}
+
+		.action-btn.delete {
+			background: #ffe3e3;
+			color: #c92a2a;
+		}
+
+		.action-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		}
+
+		/* Charts Container */
+		.charts-row {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+			gap: 25px;
+			margin-bottom: 30px;
+		}
+
+		.chart-container {
+			height: 300px;
+			position: relative;
+		}
+
+		/* Activity Feed */
+		.activity-feed {
+			max-height: 400px;
+			overflow-y: auto;
+		}
+
+		.activity-item {
+			display: flex;
+			gap: 15px;
+			padding: 15px;
+			border-radius: 12px;
+			margin-bottom: 10px;
+			transition: all 0.3s ease;
+		}
+
+		.activity-item:hover {
+			background: #f8f9fa;
+		}
+
+		.activity-icon {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			font-size: 1rem;
+			color: white;
+		}
+
+		.activity-icon.success {
+			background: var(--primary-gradient);
+		}
+
+		.activity-icon.warning {
+			background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+		}
+
+		.activity-icon.info {
+			background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+		}
+
+		.activity-content {
+			flex: 1;
+		}
+
+		.activity-title {
+			font-weight: 600;
+			color: var(--dark-color);
+			margin-bottom: 3px;
+		}
+
+		.activity-time {
+			font-size: 0.85rem;
+			color: #6c757d;
+		}
+
+		/* Responsive Design */
+		@media (max-width: 1200px) {
+			.charts-row {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 992px) {
+			.sidebar {
+				transform: translateX(-100%);
+			}
+
+			.sidebar.active {
+				transform: translateX(0);
+			}
+
+			.top-navbar {
+				left: 0;
+			}
+
+			.main-content {
+				margin-left: 0;
+			}
+
+			.search-bar input {
+				width: 250px;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.stats-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.search-bar {
+				display: none;
+			}
+
+			.user-info {
+				display: none;
+			}
+
+			.main-content {
+				padding: 20px 15px;
+			}
+
+			.modern-table {
+				font-size: 0.85rem;
+			}
+		}
+
+		/* Scrollbar Styles */
+		::-webkit-scrollbar {
+			width: 8px;
+			height: 8px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: #f1f1f1;
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: var(--accent-color);
+			border-radius: 4px;
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: var(--dark-color);
+		}
+
+		/* Loading Animation */
+		.loading {
+			display: inline-block;
+			width: 20px;
+			height: 20px;
+			border: 3px solid rgba(0, 201, 167, 0.3);
+			border-radius: 50%;
+			border-top-color: var(--accent-color);
+			animation: spin 1s linear infinite;
+		}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Sidebar -->
+	<aside class="sidebar" id="sidebar">
+		<div class="sidebar-logo">
+			<div class="logo-icon">
+				<i class="fas fa-seedling"></i>
+			</div>
+			<div class="logo-text">KrishiVistaar</div>
+		</div>
+
+		<nav class="sidebar-menu">
+			<div class="menu-section">
+				<div class="menu-section-title">Main</div>
+				<a href="#" class="menu-item active">
+					<i class="fas fa-home"></i>
+					<span>Dashboard</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-chart-line"></i>
+					<span>Analytics</span>
+				</a>
+			</div>
+
+			<div class="menu-section">
+				<div class="menu-section-title">Management</div>
+				<a href="farmerlist" class="menu-item">
+					<i class="fas fa-users"></i>
+					<span>Farmers</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-user-tie"></i>
+					<span>Experts</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-store"></i>
+					<span>Vendors</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-leaf"></i>
+					<span>Products</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-shopping-cart"></i>
+					<span>Orders</span>
+					<span class="menu-badge">12</span>
+				</a>
+			</div>
+
+			<div class="menu-section">
+				<div class="menu-section-title">Services</div>
+				<a href="#" class="menu-item">
+					<i class="fas fa-cloud-sun"></i>
+					<span>Weather Alerts</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-question-circle"></i>
+					<span>Queries</span>
+					<span class="menu-badge">8</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-newspaper"></i>
+					<span>Content</span>
+				</a>
+			</div>
+
+			<div class="menu-section">
+				<div class="menu-section-title">Settings</div>
+				<a href="#" class="menu-item">
+					<i class="fas fa-cog"></i>
+					<span>Settings</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-bell"></i>
+					<span>Notifications</span>
+				</a>
+				<a href="#" class="menu-item">
+					<i class="fas fa-sign-out-alt"></i>
+					<span>Logout</span>
+				</a>
+			</div>
+		</nav>
+	</aside>
+
+	<!-- Top Navbar -->
+	<nav class="top-navbar" id="topNavbar">
+		<div class="navbar-left">
+			<button class="menu-toggle" id="menuToggle">
+				<i class="fas fa-bars"></i>
+			</button>
+			<div class="search-bar">
+				<i class="fas fa-search"></i>
+				<input type="text" placeholder="Search farmers, products, orders...">
+			</div>
+		</div>
+		<div class="navbar-right">
+			<div class="navbar-icon">
+				<i class="fas fa-bell"></i>
+				<span class="badge">5</span>
+			</div>
+			<div class="navbar-icon">
+				<i class="fas fa-envelope"></i>
+				<span class="badge">3</span>
+			</div>
+			<div class="user-profile">
+				<div class="user-avatar">AD</div>
+				<div class="user-info">
+					<div class="user-name">Admin User</div>
+					<div class="user-role">System Administrator</div>
+				</div>
+				<i class="fas fa-chevron-down"></i>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Main Content -->
+	<main class="main-content" id="mainContent">
+		<div class="dashboard-card">
+			<div class="card-header-custom">
+				<div class="card-title">
+					<i class="fas fa-users"></i>
+					Farmers DataGrid
+				</div>
+			</div>
+
+			<div class="table-responsive">
+				<table id="farmersTable" class="modern-table display nowrap" style="width:100%">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Name</th>
+							<th>Mobile</th>
+							<th>Email</th>
+							<th>Location</th>
+							<th>Land</th>
+							<th>Crop</th>
+							<th>Status</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr th:each="farmer : ${farmers}">
+							<td th:text="${farmer.userId}"></td>
+
+							<td>
+								<strong th:text="${farmer.fullName}"></strong><br>
+								<small th:text="${farmer.languagePreference}"></small>
+							</td>
+
+							<td th:text="${farmer.mobileNumber}"></td>
+
+							<td th:text="${farmer.email}"></td>
+
+							<td>
+								<span th:text="${farmer.village}"></span>,
+								<span th:text="${farmer.mandal}"></span><br>
+								<small>
+									<span th:text="${farmer.district}"></span>,
+									<span th:text="${farmer.state}"></span>
+								</small>
+							</td>
+
+							<td>
+								<span th:text="${farmer.landArea}"></span> Acres<br>
+								<small th:text="${farmer.landType}"></small>
+							</td>
+
+							<td>
+								<strong th:text="${farmer.primaryCrop}"></strong><br>
+								<small th:text="${farmer.soilType}"></small>
+							</td>
+
+							<td>
+								<button type="button" class="btn btn-sm"
+									th:classappend="${farmer.isActive == 1} ? 'btn-success' : 'btn-danger'"
+									th:text="${farmer.isActive == 1} ? 'Active' : 'Inactive'"
+									onclick="openStatusModal(this)" th:data-userid="${farmer.userId}"
+									th:data-status="${farmer.isActive}">
+								</button>
+							</td>
+
+
+							<td>
+								<button class="action-btn view">
+									<i class="fas fa-eye"></i>
+								</button>
+								<button class="action-btn edit">
+									<i class="fas fa-edit"></i>
+								</button>
+								<button class="action-btn delete">
+									<i class="fas fa-trash"></i>
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- Status Update Modal -->
+		<div class="modal fade" id="statusModal" tabindex="-1" aria-hidden="true">
+			<div class="modal-dialog modal-sm modal-dialog-centered">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title">Update Farmer Status</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+
+					<div class="modal-body">
+						<input type="hidden" id="statusUserId">
+
+						<label class="form-label">Status</label>
+						<select id="statusSelect" class="form-select">
+							<option value="1">Active</option>
+							<option value="0">Inactive</option>
+						</select>
+					</div>
+
+					<div class="modal-footer">
+						<button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+						<button class="btn btn-primary" id="updateStatusBtn">
+							Update
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</main>
+
+	<!-- Bootstrap JS -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Dashboard Scripts -->
+	<script>
+		$(document).ready(function () {
+			$('#farmersTable').DataTable({
+
+			});
+		});
+
+
+		let statusModal;
+
+		$(document).ready(function () {
+
+			statusModal = new bootstrap.Modal(document.getElementById('statusModal'));
+
+			// Update button click
+			$('#updateStatusBtn').on('click', function () {
+				const userId = $('#statusUserId').val();
+				const newStatus = $('#statusSelect').val();
+
+				// 🔹 AJAX call (backend integration)
+				$.ajax({
+					url: '/framerstatus',
+					type: 'POST',
+					data: {
+						userId: userId,
+						status: newStatus
+					},
+					success: function () {
+						location.reload();
+					},
+					error: function () {
+						alert('Failed to update status');
+					}
+				});
+			});
+
+		});
+
+		// Open modal and set values
+		function openStatusModal(button) {
+			const userId = $(button).data('userid');
+			const status = $(button).data('status');
+
+			$('#statusUserId').val(userId);
+			$('#statusSelect').val(status);
+
+			statusModal.show();
+		}
+
+
+		// Sidebar Toggle
+		const sidebar = document.getElementById('sidebar');
+		const mainContent = document.getElementById('mainContent');
+		const topNavbar = document.getElementById('topNavbar');
+		const menuToggle = document.getElementById('menuToggle');
+
+		menuToggle.addEventListener('click', () => {
+			sidebar.classList.toggle('collapsed');
+			mainContent.classList.toggle('sidebar-collapsed');
+			topNavbar.classList.toggle('sidebar-collapsed');
+		});
+
+		// Mobile Menu Toggle
+		if (window.innerWidth <= 992) {
+			menuToggle.addEventListener('click', () => {
+				sidebar.classList.toggle('active');
+			});
+		}
+
+		// Revenue Chart
+		const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+		const revenueChart = new Chart(revenueCtx, {
+			type: 'line',
+			data: {
+				labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+				datasets: [{
+					label: 'Revenue (₹ Lakhs)',
+					data: [6.5, 7.2, 6.8, 7.5, 8.1, 7.9, 8.5, 9.2, 8.8, 9.5, 10.2, 8.5],
+					borderColor: '#00c9a7',
+					backgroundColor: 'rgba(0, 201, 167, 0.1)',
+					borderWidth: 3,
+					tension: 0.4,
+					fill: true,
+					pointBackgroundColor: '#00c9a7',
+					pointBorderColor: '#fff',
+					pointBorderWidth: 2,
+					pointRadius: 5,
+					pointHoverRadius: 7
+				}]
+			},
+			options: {
+				responsive: true,
+				maintainAspectRatio: false,
+				plugins: {
+					legend: {
+						display: false
+					}
+				},
+				scales: {
+					y: {
+						beginAtZero: true,
+						grid: {
+							color: 'rgba(0, 0, 0, 0.05)'
+						}
+					},
+					x: {
+						grid: {
+							display: false
+						}
+					}
+				}
+			}
+		});
+
+		// User Distribution Chart
+		const userCtx = document.getElementById('userChart').getContext('2d');
+		const userChart = new Chart(userCtx, {
+			type: 'doughnut',
+			data: {
+				labels: ['Farmers', 'Experts', 'Vendors', 'Others'],
+				datasets: [{
+					data: [2458, 156, 89, 45],
+					backgroundColor: [
+						'#00c9a7',
+						'#667eea',
+						'#f5576c',
+						'#4facfe'
+					],
+					borderWidth: 0
+				}]
+			},
+			options: {
+				responsive: true,
+				maintainAspectRatio: false,
+				plugins: {
+					legend: {
+						position: 'bottom',
+						labels: {
+							padding: 20,
+							font: {
+								size: 12
+							}
+						}
+					}
+				}
+			}
+		});
+
+		// Auto-refresh stats (simulated)
+		setInterval(() => {
+			// In real application, fetch new data from API
+			console.log('Refreshing dashboard data...');
+		}, 30000); // Refresh every 30 seconds
+	</script>
+</body>
+
+</html>
